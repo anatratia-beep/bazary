@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Administration — Bazary{% endblock %}
+{% block content %}
+<h2>Tableau de bord</h2>
+
+<div class="stats-grid">
+    <div class="stat-card"><div class="valeur">{{ total_utilisateurs }}</div><div class="label">Utilisateurs</div></div>
+    <div class="stat-card"><div class="valeur">{{ total_produits }}</div><div class="label">Produits publiés</div></div>
+    <div class="stat-card"><div class="valeur">{{ produits_en_attente }}</div><div class="label">En attente de validation</div></div>
+    <div class="stat-card"><div class="valeur">{{ total_commandes }}</div><div class="label">Commandes</div></div>
+    <div class="stat-card"><div class="valeur">{{ "{:,.0f}".format(commission_totale) }} Ar</div><div class="label">Commissions encaissées</div></div>
+</div>
+
+<div style="display:flex; gap:12px; margin-bottom:20px;">
+    <a href="{{ url_for('admin_produits') }}" class="btn-secondary">Gérer les produits</a>
+    <a href="{{ url_for('admin_numeros_marchands') }}" class="btn-secondary">Numéros marchands</a>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Numéros marchands — Bazary{% endblock %}
+{% block content %}
+<h2>Numéros marchands</h2>
+<p style="color:var(--gris-texte);">Ces numéros s'affichent aux acheteurs lors du paiement.</p>
+
+<div class="form-card">
+    <form method="post">
+        <div class="form-group">
+            <label>Opérateur</label>
+            <select name="operateur" required>
+                <option value="mvola">Mvola</option>
+                <option value="orange_money">Orange Money</option>
+                <option value="airtel_money">Airtel Money</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Numéro marchand</label>
+            <input type="text" name="numero" placeholder="034 XX XXX XX" required>
+        </div>
+        <div class="form-group">
+            <label>Nom du marchand affiché</label>
+            <input type="text" name="nom_marchand" placeholder="Bazary SARL">
+        </div>
+        <button type="submit" class="btn-primary">Enregistrer</button>
+    </form>
+</div>
+
+<table class="data-table" style="margin-top:24px;">
+    <thead><tr><th>Opérateur</th><th>Numéro</th><th>Nom</th></tr></thead>
+    <tbody>
+        {% for n in numeros %}
+        <tr>
+            <td>{{ n.operateur }}</td>
+            <td>{{ n.numero }}</td>
+            <td>{{ n.nom_marchand }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

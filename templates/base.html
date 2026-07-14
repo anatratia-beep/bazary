@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Bazary{% endblock %} — Le marché en ligne</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="{{ url_for('accueil') }}" class="logo">Bazary<span class="logo-dot">.</span></a>
+
+            <form class="search-bar" action="{{ url_for('accueil') }}" method="get">
+                <input type="text" name="q" placeholder="Rechercher un produit..." value="{{ request.args.get('q','') }}">
+                <button type="submit">Chercher</button>
+            </form>
+
+            <nav class="main-nav">
+                {% if current_user %}
+                    <a href="{{ url_for('publier_produit') }}" class="btn-vendre">+ Vendre</a>
+                    <div class="user-menu" id="userMenu">
+                        <span onclick="toggleUserMenu(event)">{{ current_user.nom_complet.split(' ')[0] }} ▾</span>
+                        <div class="dropdown" id="userDropdown">
+                            <a href="{{ url_for('mes_produits') }}">Mes produits</a>
+                            <a href="{{ url_for('mes_ventes') }}">Mes ventes</a>
+                            <a href="{{ url_for('mes_commandes') }}">Mes achats</a>
+                            {% if current_user.est_admin %}
+                                <a href="{{ url_for('admin_dashboard') }}">Administration</a>
+                            {% endif %}
+                            <a href="{{ url_for('deconnexion') }}" class="deconnexion-link">Déconnexion</a>
+                        </div>
+                    </div>
+                {% else %}
+                    <a href="{{ url_for('connexion') }}">Connexion</a>
+                    <a href="{{ url_for('inscription') }}" class="btn-vendre">Créer un compte</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>Bazary &copy; {{ annee }} — Ta plateforme d'achat et de vente à Madagascar</p>
+    </footer>
+    <script>
+        function toggleUserMenu(event) {
+            event.stopPropagation();
+            document.getElementById('userDropdown').classList.toggle('ouvert');
+        }
+        document.addEventListener('click', function () {
+            var dropdown = document.getElementById('userDropdown');
+            if (dropdown) dropdown.classList.remove('ouvert');
+        });
+    </script>
+</body>
+</html>

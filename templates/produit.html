@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ produit.titre }} — Bazary{% endblock %}
+{% block content %}
+
+<div class="produit-detail">
+    <div class="produit-detail-image">
+        {% if produit.image_url %}
+            <img src="{{ produit.image_url }}" alt="{{ produit.titre }}">
+        {% else %}
+            <div class="produit-detail-placeholder">{{ produit.categorie.icone }}</div>
+        {% endif %}
+    </div>
+
+    <div>
+        <h1>{{ produit.titre }}</h1>
+        <div class="produit-ville">📍 {{ produit.ville or 'Madagascar' }} · {{ produit.categorie.nom }}</div>
+
+        <div class="produit-prix-large">{{ "{:,.0f}".format(produit.prix) }} Ar</div>
+
+        {% if produit.stock > 0 %}
+            <span class="badge badge-stock">{{ produit.stock }} en stock</span>
+        {% else %}
+            <span class="badge badge-rupture">Rupture de stock</span>
+        {% endif %}
+
+        <p style="margin-top:16px; color:var(--encre);">{{ produit.description or "Aucune description fournie." }}</p>
+
+        <div class="vendeur-box">
+            Vendu par <strong>{{ produit.vendeur.nom_complet }}</strong>
+        </div>
+
+        {% if current_user and current_user.id != produit.vendeur_id and produit.stock > 0 %}
+        <form method="post" action="{{ url_for('commander', produit_id=produit.id) }}" style="margin-top:20px;">
+            <div class="form-group">
+                <label>Quantité</label>
+                <input type="number" name="quantite" min="1" max="{{ produit.stock }}" value="1" required>
+            </div>
+            <button type="submit" class="btn-primary">Acheter maintenant</button>
+        </form>
+        {% elif not current_user %}
+        <a href="{{ url_for('connexion', next=request.path) }}" class="btn-primary" style="display:block; text-align:center; margin-top:20px;">
+            Connecte-toi pour acheter
+        </a>
+        {% elif current_user.id == produit.vendeur_id %}
+        <p style="margin-top:20px; color:var(--gris-texte);">C'est ton propre produit.</p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

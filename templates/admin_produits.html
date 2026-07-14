@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Modération des produits — Bazary{% endblock %}
+{% block content %}
+<h2>Modération des produits</h2>
+
+<div style="display:flex; gap:10px; margin-bottom:16px;">
+    <a href="{{ url_for('admin_produits', filtre='attente') }}" class="categorie-chip {{ 'active' if filtre=='attente' }}">En attente</a>
+    <a href="{{ url_for('admin_produits', filtre='tous') }}" class="categorie-chip {{ 'active' if filtre=='tous' }}">Tous</a>
+</div>
+
+{% if produits %}
+<table class="data-table">
+    <thead><tr><th>Produit</th><th>Vendeur</th><th>Prix</th><th>Statut</th><th>Action</th></tr></thead>
+    <tbody>
+        {% for p in produits %}
+        <tr>
+            <td>{{ p.titre }}</td>
+            <td>{{ p.vendeur.nom_complet }}<br><small style="color:var(--gris-texte);">{{ p.vendeur.telephone }}</small></td>
+            <td>{{ "{:,.0f}".format(p.prix) }} Ar</td>
+            <td>
+                {% if not p.est_actif %}<span class="statut-tag statut-annulee">Rejeté</span>
+                {% elif p.est_valide %}<span class="statut-tag statut-paiement_confirme">Validé</span>
+                {% else %}<span class="statut-tag statut-en_attente_paiement">En attente</span>{% endif %}
+            </td>
+            <td>
+                {% if not p.est_valide and p.est_actif %}
+                <form method="post" action="{{ url_for('admin_valider_produit', produit_id=p.id) }}" style="display:inline;">
+                    <button type="submit" class="btn-secondary">Valider</button>
+                </form>
+                <form method="post" action="{{ url_for('admin_rejeter_produit', produit_id=p.id) }}" style="display:inline;">
+                    <button type="submit" class="btn-secondary">Rejeter</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state"><h3>Rien à modérer ici</h3></div>
+{% endif %}
+{% endblock %}

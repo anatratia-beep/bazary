@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Mes commandes — Bazary{% endblock %}
+{% block content %}
+<h2>Mes achats</h2>
+{% if commandes %}
+<table class="data-table">
+    <thead>
+        <tr><th>Produit</th><th>Total payé</th><th>Statut</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for c in commandes %}
+        <tr>
+            <td>{{ c.produit.titre }} × {{ c.quantite }}</td>
+            <td>{{ "{:,.0f}".format(c.prix_total) }} Ar</td>
+            <td><span class="statut-tag statut-{{ c.statut }}">
+                {% if c.statut == 'en_attente_paiement' %}À payer
+                {% elif c.statut == 'paiement_declare' %}En attente de confirmation vendeur
+                {% elif c.statut == 'paiement_confirme' %}Confirmé — livraison à organiser
+                {% else %}{{ c.statut }}{% endif %}
+            </span></td>
+            <td>
+                {% if c.statut == 'en_attente_paiement' %}
+                <a href="{{ url_for('paiement', commande_id=c.id) }}" class="btn-secondary">Payer maintenant</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state"><h3>Aucun achat pour le moment</h3></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Mes ventes — Bazary{% endblock %}
+{% block content %}
+<h2>Mes ventes</h2>
+{% if commandes %}
+<table class="data-table">
+    <thead>
+        <tr><th>Produit</th><th>Acheteur</th><th>Total</th><th>Tu reçois</th><th>Statut</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+        {% for c in commandes %}
+        <tr>
+            <td>{{ c.produit.titre }} × {{ c.quantite }}</td>
+            <td>{{ c.acheteur.nom_complet }}<br><small style="color:var(--gris-texte);">{{ c.acheteur.telephone }}</small></td>
+            <td>{{ "{:,.0f}".format(c.prix_total) }} Ar</td>
+            <td>{{ "{:,.0f}".format(c.montant_vendeur) }} Ar</td>
+            <td><span class="statut-tag statut-{{ c.statut }}">
+                {% if c.statut == 'en_attente_paiement' %}En attente d'achat
+                {% elif c.statut == 'paiement_declare' %}Paiement déclaré ({{ c.moyen_paiement }} — réf. {{ c.reference_paiement }})
+                {% elif c.statut == 'paiement_confirme' %}Confirmé
+                {% else %}{{ c.statut }}{% endif %}
+            </span></td>
+            <td>
+                {% if c.statut == 'paiement_declare' %}
+                <form method="post" action="{{ url_for('confirmer_reception_paiement', commande_id=c.id) }}">
+                    <button type="submit" class="btn-secondary">J'ai reçu le paiement</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state"><h3>Aucune vente pour le moment</h3></div>
+{% endif %}
+{% endblock %}

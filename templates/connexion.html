@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Connexion — Bazary{% endblock %}
+{% block content %}
+<div class="form-card">
+    <h2>Connexion</h2>
+    <form method="post">
+        <div class="form-group">
+            <label>Email ou téléphone</label>
+            <input type="text" name="identifiant" required>
+        </div>
+        <div class="form-group">
+            <label>Mot de passe</label>
+            <input type="password" name="mot_de_passe" required>
+        </div>
+        <button type="submit" class="btn-primary">Se connecter</button>
+    </form>
+    <p style="text-align:center; margin-top:16px; font-size:0.9rem;">
+        Pas encore de compte ? <a href="{{ url_for('inscription') }}" style="color:var(--vert-foret); font-weight:600;">Créer un compte</a>
+    </p>
+</div>
+{% endblock %}

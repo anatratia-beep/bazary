@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Mes produits — Bazary{% endblock %}
+{% block content %}
+<h2>Mes produits</h2>
+{% if produits %}
+<table class="data-table">
+    <thead>
+        <tr><th>Produit</th><th>Prix</th><th>Stock</th><th>Statut</th></tr>
+    </thead>
+    <tbody>
+        {% for p in produits %}
+        <tr>
+            <td><a href="{{ url_for('voir_produit', produit_id=p.id) }}">{{ p.titre }}</a></td>
+            <td>{{ "{:,.0f}".format(p.prix) }} Ar</td>
+            <td>{{ p.stock }}</td>
+            <td>
+                {% if not p.est_actif %}
+                    <span class="statut-tag statut-annulee">Rejeté</span>
+                {% elif p.est_valide %}
+                    <span class="statut-tag statut-paiement_confirme">En ligne</span>
+                {% else %}
+                    <span class="statut-tag statut-en_attente_paiement">En attente de validation</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+    <h3>Aucun produit publié</h3>
+    <p><a href="{{ url_for('publier_produit') }}" style="color:var(--vert-foret); font-weight:600;">Publie ton premier produit →</a></p>
+</div>
+{% endif %}
+{% endblock %}

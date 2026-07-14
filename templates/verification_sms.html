@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Vérification du numéro — Bazary{% endblock %}
+{% block content %}
+<div class="form-card">
+    <h2>Vérifie ton numéro</h2>
+    <p style="color:var(--gris-texte); font-size:0.9rem; margin-top:-8px;">
+        Un code à 6 chiffres a été envoyé par SMS au <strong>{{ telephone }}</strong>.
+    </p>
+
+    <form method="post">
+        <div class="form-group">
+            <label>Code de vérification</label>
+            <input type="text" name="code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}"
+                   placeholder="000000" autofocus required
+                   style="letter-spacing:6px; font-size:1.3rem; text-align:center;">
+        </div>
+        <button type="submit" class="btn-primary">Vérifier</button>
+    </form>
+
+    <form method="post" action="{{ url_for('renvoyer_code') }}" style="margin-top:12px;">
+        <button type="submit" class="btn-secondary" style="width:100%;">Renvoyer le code</button>
+    </form>
+
+    <p style="text-align:center; margin-top:16px; font-size:0.85rem; color:var(--gris-texte);">
+        Le code expire après 10 minutes.
+    </p>
+</div>
+{% endblock %}

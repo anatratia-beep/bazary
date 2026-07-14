@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Bazary — Achète et vends près de chez toi{% endblock %}
+{% block content %}
+
+<section class="hero">
+    <h1>Achète et vends en toute confiance</h1>
+    <p>Des vendeurs vérifiés, des paiements Mvola, Orange Money et Airtel Money sécurisés par déclaration et confirmation.</p>
+</section>
+
+<div class="categories-strip">
+    <a href="{{ url_for('accueil', q=q) }}" class="categorie-chip {{ 'active' if not categorie_id }}">Toutes catégories</a>
+    {% for cat in categories %}
+        <a href="{{ url_for('accueil', categorie=cat.id, q=q) }}" class="categorie-chip {{ 'active' if categorie_id == cat.id }}">
+            {{ cat.icone }} {{ cat.nom }}
+        </a>
+    {% endfor %}
+</div>
+
+{% if produits %}
+<div class="produits-grid">
+    {% for p in produits %}
+    <a href="{{ url_for('voir_produit', produit_id=p.id) }}" class="produit-card">
+        {% if p.image_url %}
+            <img src="{{ p.image_url }}" class="produit-image" alt="{{ p.titre }}">
+        {% else %}
+            <div class="produit-image-placeholder">{{ p.categorie.icone }}</div>
+        {% endif %}
+        <div class="produit-info">
+            <div class="produit-titre">{{ p.titre }}</div>
+            <div class="produit-ville">📍 {{ p.ville or 'Madagascar' }}</div>
+            <div class="produit-prix">{{ "{:,.0f}".format(p.prix) }} Ar</div>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <h3>Aucun produit trouvé</h3>
+    <p>Essaie une autre recherche, ou sois le premier à publier dans cette catégorie.</p>
+</div>
+{% endif %}
+
+{% endblock %}

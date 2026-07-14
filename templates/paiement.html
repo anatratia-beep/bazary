@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Paiement — Bazary{% endblock %}
+{% block content %}
+<div class="form-card" style="max-width:560px;">
+    <h2>Finaliser le paiement</h2>
+
+    <div class="payment-instructions">
+        <p><strong>{{ commande.produit.titre }}</strong> × {{ commande.quantite }}</p>
+        <p>Total à payer : <strong>{{ "{:,.0f}".format(commande.prix_total) }} Ar</strong></p>
+    </div>
+
+    <h3 style="font-size:1rem;">Étape 1 — Envoie le paiement</h3>
+    {% if numeros %}
+        {% for n in numeros %}
+        <div class="payment-instructions">
+            <div class="operateur">
+                {% if n.operateur == 'mvola' %}Mvola{% elif n.operateur == 'orange_money' %}Orange Money{% else %}Airtel Money{% endif %}
+            </div>
+            <div>Numéro marchand : <strong>{{ n.numero }}</strong> ({{ n.nom_marchand }})</div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p style="color:var(--gris-texte);">Les numéros marchands n'ont pas encore été configurés par l'administrateur.</p>
+    {% endif %}
+
+    <h3 style="font-size:1rem; margin-top:20px;">Étape 2 — Déclare ton paiement</h3>
+    <form method="post">
+        <div class="form-group">
+            <label>Moyen de paiement utilisé</label>
+            <select name="moyen_paiement" required>
+                <option value="">Choisir...</option>
+                <option value="mvola">Mvola</option>
+                <option value="orange_money">Orange Money</option>
+                <option value="airtel_money">Airtel Money</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Référence / ID de la transaction</label>
+            <input type="text" name="reference_paiement" placeholder="Reçu par SMS après le transfert" required>
+        </div>
+        <button type="submit" class="btn-primary">J'ai payé — Confirmer</button>
+    </form>
+</div>
+{% endblock %}
