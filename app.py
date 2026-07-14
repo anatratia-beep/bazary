@@ -26,6 +26,8 @@ app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5 Mo max par image
 
 db.init_app(app)
+with app.app_context():
+    db.create_all()
 
 
 # ---------- Utilitaires ----------
