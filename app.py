@@ -28,6 +28,18 @@ app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5 Mo max par image
 db.init_app(app)
 with app.app_context():
     db.create_all()
+    categories_par_defaut = [
+        ("Électronique", "📱"),
+        ("Batteries & Énergie", "🔋"),
+        ("Mode & Vêtements", "👕"),
+        ("Maison & Cuisine", "🏠"),
+        ("Véhicules", "🚗"),
+        ("Autres", "📦"),
+    ]
+    for nom, icone in categories_par_defaut:
+        if not Categorie.query.filter_by(nom=nom).first():
+            db.session.add(Categorie(nom=nom, icone=icone))
+    db.session.commit()
 
 
 # ---------- Utilitaires ----------
